@@ -273,7 +273,7 @@
           <div class="opciones"><label><input type="radio" name="r-autoriza" value="Si">Sí</label><label><input type="radio" name="r-autoriza" value="No">No</label></div></div>
 
         <div class="sep">Datos para LyE (no van al formulario)</div>
-        <label class="f">Cuidador<select id="r-cuidador"><option value="">— Sin asignar —</option></select></label>
+        <label class="f"><span class="req">Cuidador</span><select id="r-cuidador"><option value="">Elige…</option></select></label>
         <label class="f">Familia<input id="r-familia" placeholder="Ej: Pérez Gómez"></label>
         <label class="f">Rol<select id="r-rol"></select></label>
         <div class="f"><span style="font-size:13px;color:var(--muted)">Foto</span>
@@ -820,7 +820,7 @@ function formularioNuevo(desdeAsistencia){
     '<label class="f" style="flex:1">Apellidos<input id="n-apellidos"></label></div><div class="row" style="margin-top:8px">' +
     '<label class="f" style="flex:1">Documento<input id="n-doc" inputmode="numeric"></label>' +
     '<label class="f" style="flex:1">Celular<input id="n-cel" inputmode="tel"></label></div><div class="row" style="margin-top:8px">' +
-    '<label class="f" style="flex:1">Cuidador<select id="n-cuid"><option value="">— Sin asignar —</option>'+cuid+'</select></label>' +
+    '<label class="f" style="flex:1">Cuidador *<select id="n-cuid"><option value="">Elige…</option>'+cuid+'</select></label>' +
     '<label class="f" style="flex:1">Rol<select id="n-rol">'+opciones('Rol','Asistente')+'</select></label></div>' +
     '<div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" onclick="cerrarModal()">Cancelar</button>' +
     '<button class="btn pri" onclick="crearPersona('+(desdeAsistencia?'true':'false')+')">Crear</button></div>');
@@ -833,6 +833,7 @@ function opciones(lista, sel, vacio){
 function crearPersona(marcarHoy){
   var nom = $('n-nombres').value.trim(), ape = $('n-apellidos').value.trim();
   if (!nom) { toast('Escribe al menos el nombre'); return; }
+  if (!$('n-cuid').value) { toast('Elige el cuidador'); return; }
   var doc = $('n-doc').value.replace(/\D/g,'');
   if (doc && S.personas.some(function(p){ return p.doc === doc; })) { toast('Ya existe una persona con ese documento'); return; }
   var id = doc || ('N' + Date.now().toString().slice(-6));
@@ -1158,7 +1159,7 @@ $('r-guardar').onclick = function(){
   d.genero = radio('genero'); d.bautizado = radio('bautizado'); d.autoriza = radio('autoriza');
   d.cuidador = $('r-cuidador').value; d.rol = $('r-rol').value;
   var req = [['tipoDoc','Tipo de documento'],['documento','Número de documento'],['nombres','Nombres'],['genero','Género'],['estadoCivil','Estado civil'],
-    ['fechaNacimiento','Fecha de nacimiento'],['email','Correo'],['celular','Celular'],['profesion','Profesión / oficio'],['direccion','Dirección'],['barrio','Barrio'],['autoriza','Autorización de datos']];
+    ['fechaNacimiento','Fecha de nacimiento'],['email','Correo'],['celular','Celular'],['profesion','Profesión / oficio'],['direccion','Dirección'],['barrio','Barrio'],['autoriza','Autorización de datos'],['cuidador','Cuidador']];
   var falta = req.filter(function(c){ return !d[c[0]]; }).map(function(c){ return c[1]; });
   if (d.documento && d.documento.length < 5) falta.unshift('Número de documento válido');
   if (d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) falta.push('Correo válido');
